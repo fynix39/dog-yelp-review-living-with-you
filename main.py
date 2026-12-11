@@ -23,6 +23,8 @@ def main() -> None:
         raise ValueError(f"review is {count} characters; the gate allows 1-199")
     if not REVIEW.strip():
         raise ValueError("review must contain more than whitespace")
+    if "\n" in REVIEW or "\r" in REVIEW:
+        raise ValueError("review must be a single line (no newline characters)")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "entry.txt").write_text(REVIEW, encoding="utf-8")
     print(f"wrote a {count}-character review")
